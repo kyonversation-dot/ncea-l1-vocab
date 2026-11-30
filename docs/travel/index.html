@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#e8553d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tokyo phrases">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%23e8553d%22/%3E%3Ctext x=%2216%22 y=%2224%22 font-size=%2221%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22serif%22%3E旅%3C/text%3E%3C/svg%3E">
+<title>Tokyo trip phrases - Max</title>
+<style>
+:root{--bg:#fff8ef;--card:#fff;--ink:#2a2233;--sub:#6e6478;--line:#f1e2d2;--accent:#e8553d;--accent2:#1d9bd1;--mark:#ffd84d;--tint:#fff0e0;--tip:#e9f6ee;--tipline:#bfe3cc;--hear:#eef5fb;--hearline:#c7ddf0}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1724;--card:#262033;--ink:#f3eefa;--sub:#b9aec8;--line:#3a3149;--accent:#ff8a6b;--accent2:#5cc8ff;--mark:#8a6d00;--tint:#2f2640;--tip:#1f3128;--tipline:#2f5a42;--hear:#1f2a3a;--hearline:#34506f}}
+*,*:before,*:after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.55 "Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic","Meiryo","Noto Sans JP",system-ui,-apple-system,"Segoe UI",sans-serif;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+main{max-width:640px;margin:0 auto;padding:16px 16px 56px}
+h1{font-size:26px;line-height:1.25;margin:6px 0 10px}
+h2{font-size:22px;line-height:1.3;margin:6px 0 4px}
+.sub{color:var(--sub);font-size:15px;margin:0 0 8px}
+.addtip{background:var(--tint);border:2px dashed var(--accent);border-radius:14px;padding:10px 14px;font-size:16px;margin:10px 0 18px}
+.addtip b{color:var(--accent)}
+
+/* Situation menu */
+#menu{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#menu a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:112px;padding:10px 6px;border-radius:18px;background:var(--card);border:2px solid var(--line);box-shadow:0 3px 0 var(--line);text-decoration:none;color:var(--ink);text-align:center;font-weight:700;-webkit-tap-highlight-color:transparent}
+#menu a:last-child{grid-column:1 / -1}
+#menu a:active{transform:translateY(2px);box-shadow:none}
+#menu .ic{font-size:36px;line-height:1.1}
+#menu .jp{font-size:22px;line-height:1.25}
+#menu .en{font-size:14px;font-weight:500;color:var(--sub)}
+#menu a:focus-visible,#bar a:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+
+/* Sticky bar (shown when a situation is open) */
+#bar{display:none;position:sticky;top:0;z-index:5;background:var(--bg);margin:0 -16px 8px;padding:8px 16px;border-bottom:2px solid var(--line)}
+body.open #bar{display:block}
+#bar .row{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#bar .row::-webkit-scrollbar{display:none}
+#bar a{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:72px;min-height:58px;padding:4px 8px;border-radius:14px;border:2px solid var(--line);background:var(--card);text-decoration:none;color:var(--ink);font-size:13px;font-weight:700;line-height:1.2;-webkit-tap-highlight-color:transparent}
+#bar a .ic{font-size:22px;line-height:1.1}
+#bar a[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+body.open #menu,body.open .intro{display:none}
+
+/* Situations */
+section.sit{display:none}
+section.sit.on{display:block}
+.nojs section.sit{display:block;margin-bottom:28px}
+.sit>header{margin:8px 0 12px}
+.sit>header .from{font-size:14px;color:var(--sub)}
+
+/* Phrase cards */
+.ph{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin:12px 0;box-shadow:0 3px 0 var(--line)}
+.ph .jp{font-size:26px;line-height:1.5;font-weight:700;margin:0;word-break:keep-all;overflow-wrap:anywhere}
+.ph .jp em{font-style:normal;background:var(--mark);border-radius:4px;padding:0 3px}
+.ph .mean{font-size:19px;margin:4px 0 0}
+.ph .when{font-size:15px;color:var(--sub);margin:6px 0 0}
+.ph .hear{font-size:16px;background:var(--hear);border:1px solid var(--hearline);border-radius:12px;padding:8px 12px;margin:10px 0 0}
+.ph .hear b{display:block;font-size:13px;letter-spacing:.04em;color:var(--accent2);text-transform:uppercase}
+.ph .hear .j{font-weight:700;font-size:19px}
+
+h3{font-size:18px;margin:22px 0 6px}
+.tips{background:var(--tip);border:2px solid var(--tipline);border-radius:18px;padding:12px 16px 12px;margin:16px 0}
+.tips h3{margin:0 0 4px}
+.tips ul{margin:0;padding-left:1.2em}
+.tips li{margin:6px 0;font-size:17px}
+.tips .j{font-weight:700}
+.hearlist{background:var(--hear);border:2px solid var(--hearline);border-radius:18px;padding:12px 16px;margin:16px 0}
+.hearlist h3{margin:0 0 6px}
+.hearlist dl{margin:0}
+.hearlist dt{font-weight:700;font-size:20px;margin-top:10px}
+.hearlist dd{margin:0;font-size:16px;color:var(--sub)}
+.hearlist dd b{color:var(--ink)}
+.back{display:inline-block;margin:18px 0 0;padding:12px 18px;border-radius:999px;border:2px solid var(--accent);color:var(--accent);font-weight:700;text-decoration:none;min-height:44px}
+.foot{color:var(--sub);font-size:13px;margin-top:28px}
+.num{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:19px;margin:6px 0 0}
+.num span{font-weight:700}
+</style>
+</head>
+<body class="nojs">
+<main>
+<nav id="bar" aria-label="Situations"><div class="row" id="barrow"></div></nav>
+
+<div class="intro">
+<h1>Tokyo trip phrases</h1>
+<p class="sub">Max's pocket cheat sheet from the Travel 1, 2 and 3 lessons. Tap a situation.</p>
+<p class="addtip"><b>Tip:</b> add this page to your home screen. After you have opened it once, it also works without Wi-Fi.</p>
+</div>
+
+<nav id="menu" aria-label="Situations">
+<a href="#train"><span class="ic" aria-hidden="true">🚃</span><span class="jp" lang="ja">でんしゃ・えき</span><span class="en">Train &amp; station</span></a>
+<a href="#restaurant"><span class="ic" aria-hidden="true">🍣</span><span class="jp" lang="ja">レストラン</span><span class="en">Restaurant</span></a>
+<a href="#temple"><span class="ic" aria-hidden="true">⛩️</span><span class="jp" lang="ja">おてら・じんじゃ</span><span class="en">Temple &amp; shrine</span></a>
+<a href="#shops"><span class="ic" aria-hidden="true">🛍️</span><span class="jp" lang="ja">おみせ</span><span class="en">Shops</span></a>
+<a href="#stuck"><span class="ic" aria-hidden="true">🆘</span><span class="jp" lang="ja">こまった とき</span><span class="en">When you're stuck</span></a>
+</nav>
+
+<!-- 1 TRAIN -->
+<section class="sit" id="train" data-ic="🚃" data-short="Train">
+<header><h2><span lang="ja">でんしゃ・えき</span> <span class="sub">Train &amp; station</span></h2><div class="from">From Travel 1 (22 Nov)</div></header>
+
+<article class="ph">
+<p class="jp" lang="ja">すみません、<em>うえの</em>に いきたいです。<br>なにせんに のりますか。</p>
+<p class="mean">Excuse me, I want to go to Ueno. Which line do I take?</p>
+<p class="when">Swap in any place name. Ask a station worker or the ticket window.</p>
+<div class="hear"><b>You may hear</b><span class="j" lang="ja">やまのてせんです。</span> The Yamanote line.</div>
+</article>
+
+<article class="ph">
+<p class="jp" lang="ja">なんばんせん ですか。</p>
+<p class="mean">Which platform is it?</p>
+<p class="when">After you know the line, ask where to wait.</p>
+<div class="hear"><b>You may hear</b><span class="j" lang="ja">4ばんせんです。</span> Platform 4.</div>
+</article>
+
+<article class="ph">
+<p class="jp" lang="ja">どのぐらい かかりますか。</p>
+<p class="mean">How long does it take?</p>
+<p class="when">To check the time or the trip before you go.</p>
+<div class="hear"><b>You may hear</b><span class="j" lang="ja">8ふんぐらいです。</span> About 8 minutes.</div>
+</article>
+
+<article class="ph">
+<p class="jp" lang="ja">どこで チャージ できますか。</p>
+<p class="mean">Where can I top up my card?</p>
+<p class="when">Your IC card is low and you need to add money.</p>
+</article>
+
+<article class="ph">
+<p class="jp" lang="ja">きっぷうりばは どこですか。</p>
+<p class="mean">Where is the ticket office?</p>
+<p class="when">You need a paper ticket, or help at a window.</p>
+</article>
+
+<article class="ph">
+<p class="jp" lang="ja">ぎんざせんに <em>のります</em>。<br>あさくさで <em>おります</em>。</p>
+<p class="mean">I'll take the Ginza line. I'll get off at Asakusa.</p>
+<p class="when">Say your plan to check it: に のります = get on, で おります = get off.</p>
+</article>
+
+<div class="tips"><h3>Good to know</h3><ul>
+<li>Touch your IC card on the reader at the <span class="j" lang="ja">かいさつ</span> (ticket gate), going in and going out.</li>
+<li>If your card runs short at the exit, use the <span class="j" lang="ja">のりこしせいさんき</span> (fare adjustment machine) near the gate.</li>
+<li>Lines have colours and names (<span class="j" lang="ja">やまのてせん</span> is the light-green line). Check the line, the platform and the direction.</li>
+</ul></div>
+<a class="back" href="#menu">&larr; All situations</a>
+</section>
+
+<!-- 2 RESTAURANT -->
+<section class="sit" id="restaurant" data-ic="🍣" data-short="Eating">
+<header><h2><span lang="ja">レストラン</span> <span class="sub">Restaurant</span></h2><div class="from">From Travel 2 (25 Nov)</div></header>
+
+<article class="ph">
+<p class="jp" lang="ja"><em>さんにん</em>です。</p>
+<p class="mean">Three people.</p>
+<p class="when">When you come in and they ask how many.</p>
+<div class="hear"><b>You may hear</b><span class="j" lang="ja">なんめいさまですか。</span> How many people?</div>
+</article>
+<p class="sub" style="margin:-4px 4px 0">ひとり・ふたり・さんにん・よにん・ごにん・ろくにん (1 to 6 people)</p>
+
+<article class="ph">
+<p class="jp" lang="ja">えいごの メニューは ありますか。</p>
+<p class="mean">Do you have an English menu?</p>
+<p class="when">At the table, or when the menu is only in Japanese.</p>
+</article>
+
+<article class="ph">
+<p class="jp" lang="ja">まぐろを <em>ふたつ</em>と、<br>たまごを <em>ひとつ</em> ください。</p>
+<p class="mean">Two tuna and one egg, please.</p>
+<p class="when">Ordering: thing + を + number, then と to join the next thing. ひとつ・ふたつ・みっつ.</p>
+<div class="hear"><b>You may hear</b><span class="j" lang="ja">かしこまりました。</span> Certainly.</div>
+</article>
+
+<article class="ph">
+<p class="jp" lang="ja">まぐろに します。</p>
+<p class="mean">I'll have the tuna.</p>
+<p class="when">When they ask what you want. Or say <b lang="ja">おまかせに します</b> to let the chef choose.</p>
+<div class="hear"><b>You may hear</b><span class="j" lang="ja">なにに しますか。</span> What would you like?</div>
+</article>
+
+<article class="ph">
+<p class="jp" lang="ja">すみません、<em>おはし</em> おねがいします。</p>
+<p class="mean">Excuse me, chopsticks, please.</p>
+<p class="when">Asking for anything: すみません + thing + おねがいします. Works for おみず (water), おちゃ (tea) and more.</p>
+</article>
+
+<article class="ph">
+<p class="jp" lang="ja"><em>さびぬき</em>で おねがいします。</p>
+<p class="mean">Without wasabi, please.</p>
+<p class="when">If wasabi is too strong. Add <b lang="ja">ぜんぶ</b> (all of them) at the start if it is for everyone.</p>
+</article>
+
+<article class="ph">
+<p class="jp" lang="ja">すみません、<em>おかいけい</em> おねがいします。</p>
+<p class="mean">Excuse me, the bill, please.</p>
+<p class="when">When you finish. Raise your hand and say すみません first.</p>
+<div class="hear"><b>You may hear</b><span class="j" lang="ja">ぜんぶで 5,400えんです。</span> 5,400 yen altogether.</div>
+</article>
+
+<article class="ph">
+<p class="jp" lang="ja">カードで <em>はらっても いいですか</em>。</p>
+<p class="mean">May I pay by card?</p>
+<p class="when">At the register.</p>
+<div class="hear"><b>You may hear</b><span class="j" lang="ja">すみません、カードは だめです。げんきんだけです。</span> Sorry, no cards. Cash only.<br>Then ask: <span class="j" lang="ja">ATMは どこですか。</span> Where is the ATM?</div>
+</article>
+
+<div class="hearlist"><h3>What staff may say</h3><dl>
+<dt lang="ja">いま まんせきです。20ぷんぐらい まって ください。</dt><dd>It's full. Please wait about 20 minutes. Say: <b lang="ja">はい、まちます。</b> (Yes, I'll wait.)</dd>
+<dt lang="ja">すみません、うには もう ありません。</dt><dd>Sorry, the sea urchin is sold out. Say: <b lang="ja">じゃあ、〜に します。</b> (Then I'll have ...)</dd>
+<dt lang="ja">しょうしょう おまちください。</dt><dd>Please wait a moment.</dd>
+</dl></div>
+
+<div class="tips"><h3>Good to know</h3><ul>
+<li>Say <span class="j" lang="ja">いただきます</span> before you eat and <span class="j" lang="ja">ごちそうさまでした</span> when you finish or leave.</li>
+<li>You pay at the register, not at the table. No tipping in Japan. Some shops are cash only.</li>
+<li>Don't stand chopsticks in rice. Don't pass food from your chopsticks to someone else's.</li>
+<li>You can eat sushi with your hands. Dip the fish side, not the rice, in a little soy sauce. Eat each piece in one bite.</li>
+</ul></div>
+<a class="back" href="#menu">&larr; All situations</a>
+</section>
+
+<!-- 3 TEMPLE -->
+<section class="sit" id="temple" data-ic="⛩️" data-short="Temple">
+<header><h2><span lang="ja">おてら・じんじゃ</span> <span class="sub">Temple &amp; shrine</span></h2><div class="from">From Travel 3 (30 Nov)</div></header>
+
+<article class="ph">
+<p class="jp" lang="ja">ここで <em>しゃしんを とっても いいですか</em>。</p>
+<p class="mean">May I take photos here?</p>
+<p class="when">Ask first, especially near the main hall.</p>
+<div class="hear"><b>You may hear</b><span class="j" lang="ja">そとは いいですよ。でも、ほんどうの なかでは とっては いけません。</span> Outside is fine. But no photos inside the main hall.</div>
+</article>
+
+<article class="ph">
+<p class="jp" lang="ja"><em>おまもり</em>は どこですか。</p>
+<p class="mean">Where are the charms?</p>
+<p class="when">Same pattern for other places: <b lang="ja">おみくじ・てみずや・じょうこうろ・ほんどう・トイレ</b> は どこですか。</p>
+<div class="hear"><b>You may hear</b><span class="j" lang="ja">あそこです。ほんどうの ひだりです。</span> Over there, to the left of the main hall.</div>
+</article>
+
+<article class="ph">
+<p class="jp" lang="ja">この おまもりは いくらですか。</p>
+<p class="mean">How much is this charm?</p>
+<p class="when">Then buy it: <b lang="ja">じゃあ、これを ふたつ ください。</b> (Then two of these, please.)</p>
+<div class="hear"><b>You may hear</b><span class="j" lang="ja">1,000えんです。</span> 1,000 yen.</div>
+</article>
+
+<article class="ph">
+<p class="jp" lang="ja"><em>おみくじ</em>も ひきたいです。<br>どうやって ひきますか。</p>
+<p class="mean">I'd like to draw an omikuji too. How do I draw one?</p>
+<p class="when">Omikuji are paper fortunes.</p>
+<div class="hear"><b>You may hear</b><span class="j" lang="ja">この はこを ふって ください。100えんです。</span> Shake this box. It's 100 yen.</div>
+</article>
+
+<article class="ph">
+<p class="jp" lang="ja">……「きょう」です。<br>よくないですね。</p>
+<p class="mean">It's "kyō" (bad luck). Not good.</p>
+<p class="when">Your fortune is bad. だいきち = great luck, きち = good luck, きょう = bad luck.</p>
+<div class="hear"><b>You may hear</b><span class="j" lang="ja">だいじょうぶですよ。あそこに むすんで かえって ください。</span> It's OK. Tie it up over there and go home.<br>You can ask: <span class="j" lang="ja">どこに むすびますか。</span> Where do I tie it?</div>
+</article>
+
+<article class="ph">
+<p class="jp" lang="ja"><em>ごしゅいん</em>を おねがいします。</p>
+<p class="mean">A goshuin, please.</p>
+<p class="when">Goshuin = a hand-written temple or shrine seal in your ごしゅいんちょう (book). Pray first, then ask.</p>
+</article>
+
+<div class="tips"><h3>How to pray: temple or shrine?</h3><ul>
+<li><b>Temple</b> (<span class="j" lang="ja">おてら</span>, names ending in <span class="j" lang="ja">〜じ／〜でら／〜いん</span>): put your hands together quietly. <b>Do not clap.</b></li>
+<li><b>Shrine</b> (<span class="j" lang="ja">じんじゃ</span>, with a <span class="j" lang="ja">とりい</span> gate): bow 2 times, clap 2 times, bow 1 time.</li>
+<li>Both: wash your hands at the <span class="j" lang="ja">てみずや</span> first, then drop a coin gently in the <span class="j" lang="ja">おさいせん</span> box.</li>
+</ul></div>
+
+<div class="tips"><h3>Good to know</h3><ul>
+<li>Many people give a 5-yen coin (<span class="j" lang="ja">ごえん</span> sounds like ご縁, "good connection").</li>
+<li>Wash your hands at the <span class="j" lang="ja">てみずや</span>: left hand, right hand, then rinse your mouth with water from your hand. Don't put the ladle in your mouth.</li>
+<li>At the big incense burner (<span class="j" lang="ja">じょうこうろ</span>) you can waft the smoke onto a part of your body you want to heal.</li>
+<li>Bad-luck omikuji? Tie it on the rack and leave the bad luck there. Good luck? Keep it.</li>
+<li>Don't eat while walking on the shopping street to the temple. Eat at the shop.</li>
+</ul></div>
+<a class="back" href="#menu">&larr; All situations</a>
+</section>
+
+<!-- 4 SHOPS -->
+<section class="sit" id="shops" data-ic="🛍️" data-short="Shops">
+<header><h2><span lang="ja">おみせ</span> <span class="sub">Shops</span></h2><div class="from">From Travel 2 and 3</div></header>
+
+<article class="ph">
+<p class="jp" lang="ja"><em>これ</em>は いくらですか。</p>
+<p class="mean">How much is this?</p>
+<p class="when">Point at the thing. You can say the name instead: <b lang="ja">この おまもりは いくらですか。</b></p>
+<div class="hear"><b>You may hear</b><span class="j" lang="ja">500えんです。</span> 500 yen.</div>
+</article>
+
+<article class="ph">
+<p class="jp" lang="ja">これを <em>ふたつ</em> ください。</p>
+<p class="mean">Two of these, please.</p>
+<p class="when">ひとつ (1) ・ ふたつ (2) ・ みっつ (3). To add another item: ... <b lang="ja">と、〜を ひとつ ください。</b></p>
+</article>
+
+<article class="ph">
+<p class="jp" lang="ja">〜は ありますか。</p>
+<p class="mean">Do you have ...?</p>
+<p class="when">For example: <b lang="ja">ほかの おまもりは ありますか。</b> (Do you have other charms?)</p>
+<div class="hear"><b>You may hear</b><span class="j" lang="ja">もう ありません。</span> We have no more. (sold out)</div>
+</article>
+
+<article class="ph">
+<p class="jp" lang="ja">カードで <em>はらっても いいですか</em>。</p>
+<p class="mean">May I pay by card?</p>
+<p class="when">If it's cash only, ask <b lang="ja">ATMは どこですか。</b> (Where is the ATM?)</p>
+<div class="hear"><b>You may hear</b><span class="j" lang="ja">げんきんだけです。</span> Cash only.</div>
+</article>
+
+<article class="ph">
+<p class="jp" lang="ja">ここで <em>たべても いいですか</em>。</p>
+<p class="mean">May I eat here?</p>
+<p class="when">At a street snack shop. Same pattern: <b lang="ja">これを さわっても いいですか。</b> (May I touch this?)</p>
+<div class="hear"><b>You may hear</b><span class="j" lang="ja">ここで たべて ください。あるきながら たべては いけません。</span> Please eat here. Don't eat while walking.</div>
+</article>
+
+<div class="ph"><p class="jp" lang="ja" style="font-size:20px">Prices you will hear</p>
+<div class="num" lang="ja">
+<span>100えん</span><span class="en" lang="en">ひゃく</span>
+<span>150えん</span><span class="en" lang="en">ひゃくごじゅう</span>
+<span>500えん</span><span class="en" lang="en">ごひゃく</span>
+<span>1,000えん</span><span class="en" lang="en">せん</span>
+<span>2,150えん</span><span class="en" lang="en">にせん ひゃくごじゅう</span>
+</div>
+<p class="when">If you can't catch the price, say <b lang="ja">もういちど おねがいします。</b> and watch the register.</p></div>
+
+<div class="tips"><h3>Good to know</h3><ul>
+<li>Carry some cash. Small shops and street food are often cash only.</li>
+<li>There is no tipping in Japan.</li>
+<li>Street food on the shopping street near a temple: buy it, then stand at the shop to eat it.</li>
+</ul></div>
+<a class="back" href="#menu">&larr; All situations</a>
+</section>
+
+<!-- 5 STUCK -->
+<section class="sit" id="stuck" data-ic="🆘" data-short="Stuck">
+<header><h2><span lang="ja">こまった とき</span> <span class="sub">When you're stuck</span></h2><div class="from">From Travel 1, 2 and 3</div></header>
+
+<article class="ph">
+<p class="jp" lang="ja"><em>すみません</em>。</p>
+<p class="mean">Excuse me. / Sorry.</p>
+<p class="when">To get someone's attention, or to say sorry. Start almost everything with it.</p>
+</article>
+
+<article class="ph">
+<p class="jp" lang="ja">すみません、<em>もういちど</em> おねがいします。</p>
+<p class="mean">Sorry, once more please.</p>
+<p class="when">You didn't catch it.</p>
+</article>
+
+<article class="ph">
+<p class="jp" lang="ja">すみません、<em>ゆっくり</em> おねがいします。</p>
+<p class="mean">Sorry, slowly please.</p>
+<p class="when">They speak too fast.</p>
+</article>
+
+<article class="ph">
+<p class="jp" lang="ja">すみません、<em>わかりません</em>。</p>
+<p class="mean">Sorry, I don't understand.</p>
+<p class="when">Then try もういちど おねがいします or show the map.</p>
+<div class="hear"><b>You may hear</b><span class="j" lang="ja">だいじょうぶですよ。</span> It's OK.</div>
+</article>
+
+<article class="ph">
+<p class="jp" lang="ja">この ちずの どこですか。</p>
+<p class="mean">Where is it on this map?</p>
+<p class="when">Show the map on your phone and point.</p>
+<div class="hear"><b>You may hear</b><span class="j" lang="ja">あそこです。</span> Over there. <br>You say: <span class="j" lang="ja">あ、あそこですね。ありがとうございます。</span></div>
+</article>
+
+<article class="ph">
+<p class="jp" lang="ja">すみません。この ちかくに <em>トイレ</em>は ありますか。</p>
+<p class="mean">Excuse me. Is there a toilet near here?</p>
+<p class="when">Swap in コンビニ, ATM and so on. Or just: <b lang="ja">〜は どこですか。</b> (Where is ...?)</p>
+</article>
+
+<article class="ph">
+<p class="jp" lang="ja">とおいですか。</p>
+<p class="mean">Is it far?</p>
+<p class="when">After they point you somewhere.</p>
+<div class="hear"><b>You may hear</b><span class="j" lang="ja">いいえ、ちかいですよ。</span> No, it's close.<br><span class="j" lang="ja">ちょっと とおいです。あるいて 5ふんぐらいです。</span> A bit far. About 5 minutes on foot.</div>
+</article>
+
+<div class="hearlist"><h3>Directions you may hear</h3><dl>
+<dt lang="ja">まっすぐ いって、みぎに まがって ください。</dt><dd>Go straight, then turn right.</dd>
+<dt lang="ja">ぎんこうの となりです。</dt><dd>It's next to the bank.</dd>
+<dt lang="ja">ひだり ／ みぎ</dt><dd>Left / right.</dd>
+</dl></div>
+
+<div class="tips"><h3>Good to know</h3><ul>
+<li>It's fine to raise your hand. If no one comes, say <span class="j" lang="ja">すみません！</span></li>
+<li>Staff will often be patient. A smile, a pointing finger and a map on your phone go a long way.</li>
+<li>Ask for a recommendation: <span class="j" lang="ja">おすすめは ありますか。</span></li>
+</ul></div>
+<a class="back" href="#menu">&larr; All situations</a>
+</section>
+
+<p class="foot">Made from Max's Japanese lessons. Practise out loud before you go!</p>
+</main>
+
+<script>
+(function () {
+  var secs = Array.prototype.slice.call(document.querySelectorAll('section.sit'));
+  var bar = document.getElementById('barrow');
+  var body = document.body;
+  var ids = secs.map(function (s) { return s.id; });
+  body.classList.remove('nojs');
+
+  secs.forEach(function (s) {
+    var a = document.createElement('a');
+    a.href = '#' + s.id;
+    a.setAttribute('data-id', s.id);
+    a.innerHTML = '<span class="ic" aria-hidden="true">' + s.getAttribute('data-ic') + '</span><span>' + s.getAttribute('data-short') + '</span>';
+    bar.appendChild(a);
+  });
+
+  function show() {
+    var id = (location.hash || '').replace('#', '');
+    var on = ids.indexOf(id) > -1;
+    body.classList.toggle('open', on);
+    secs.forEach(function (s) { s.classList.toggle('on', s.id === id); });
+    Array.prototype.forEach.call(bar.children, function (a) {
+      if (a.getAttribute('data-id') === id) { a.setAttribute('aria-current', 'true'); a.scrollIntoView({ inline: 'center', block: 'nearest' }); }
+      else a.removeAttribute('aria-current');
+    });
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', show);
+  show();
+
+  // Offline after first visit (this page only)
+  try {
+    if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
