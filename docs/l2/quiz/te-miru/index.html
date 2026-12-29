@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>〜て みる — Mini quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+:root{--paper:#FCFCFA;--card:#fff;--ink:#1B1F2A;--muted:#5A6274;--rule:#C9CEDA;--ai:#2E4374;--ai-soft:#E9EDF6;--on:#fff;--ok:#1F6B45;--ok-soft:#E5F3EA;--no:#9A3B2E;--no-soft:#FAEAE6}
+@media (prefers-color-scheme:dark){:root{--paper:#14161C;--card:#1B1E26;--ink:#E7E9EF;--muted:#A3AABB;--rule:#3A404F;--ai:#93A9DE;--ai-soft:#202634;--on:#14161C;--ok:#86CFA4;--ok-soft:#1B2C23;--no:#E9A093;--no-soft:#33211E}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Archivo,"Noto Sans JP",system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:14px 20px 64px}
+.back{font-weight:600;font-size:14px;color:var(--ai);text-decoration:none}
+h1{font:700 30px/1.3 "Noto Sans JP",sans-serif;margin:16px 0 2px}
+h2{font-size:18px;margin:32px 0 10px;padding-top:14px;border-top:2px solid var(--ink)}
+.en{color:var(--muted);margin:0}
+.jp{font-family:"Noto Sans JP",sans-serif;font-size:20px;line-height:1.9}
+rt{font-size:.5em;color:var(--muted)}
+.ex{background:var(--ai-soft);padding:10px 16px;margin:8px 0}
+.ex b{color:var(--ai)}
+.q{background:var(--card);border:1px solid var(--rule);padding:14px 16px;margin:0 0 14px}
+.q p{margin:0 0 8px}
+.n{font-weight:700;color:var(--ai);font-size:14px}
+.ch{display:flex;flex-direction:column;gap:8px}
+button{font:500 18px/1.5 "Noto Sans JP",Archivo,sans-serif;color:var(--ink);background:var(--paper);border:1px solid var(--rule);padding:10px 14px;text-align:left;cursor:pointer;min-height:46px}
+button:focus-visible,a:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
+button.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);font-weight:700}
+button.no{background:var(--no-soft);border-color:var(--no);color:var(--no)}
+.fb{margin:10px 0 0!important;min-height:1.6em}
+#score{font-weight:700;font-size:20px;margin:24px 0 12px}
+#again{background:var(--ai);color:var(--on);border:0;font-weight:700}
+</style></head><body><main>
+<a class="back" href="../../#grammar">&larr; Level 2 Grammar</a>
+<h1>〜て みる</h1>
+<p class="en">try doing something (and see what it is like)</p>
+
+<h2>How it works</h2>
+<p class="en">て-form + みます = "I'll try …ing"</p>
+<div class="ex"><div class="jp">たべます → たべて <b>みます</b></div>I'll try eating it.</div>
+<div class="ex"><div class="jp">のみます → のんで <b>みます</b></div>I'll try drinking it.</div>
+<div class="ex"><div class="jp">します → して <b>みます</b></div>I'll try doing it.</div>
+
+<h2>Quiz: 8 questions</h2>
+<p class="en" style="margin-bottom:12px">Click an answer. If it is not right, try again.</p>
+<div id="quiz"></div>
+<div id="score" aria-live="polite"></div>
+<button id="again" type="button">Start again</button>
+</main>
+<script>
+const NEW='<ruby>新<rt>あたら</rt></ruby>しい';
+// c: the first choice is the right answer (shown in random order)
+const Q=[
+ {q:'What does this mean?',jp:'ケーキを たべて みます。',c:["I'll try eating the cake.","I ate the cake.","I don't eat cake."],a:'たべて みます = try eating'},
+ {q:'What does this mean?',jp:'おちゃを のんで みます。',c:["I'll try drinking the tea.","I drank the tea.","Please drink the tea."],a:'のんで みます = try drinking'},
+ {q:'What does this mean? (from the reading)',jp:NEW+' ゲームを して みます。',c:["I'll try playing a new game.","I played a new game.","You must not play a new game."],a:'して みます = try doing (playing)'},
+ {q:'Choose the right て-form: "I\'ll try making a cake."',jp:'ケーキを ＿＿＿ みます。',c:['つくって','つくて','つくんで'],a:'つくります → つくって みます'},
+ {q:'Choose the right て-form: "I\'ll try reading this book."',jp:'この 本を ＿＿＿ みます。',c:['よんで','よって','よみて'],a:'よみます → よんで みます'},
+ {q:'Choose the right て-form: "I\'ll try listening to the music."',jp:'おんがくを ＿＿＿ みます。',c:['きいて','きって','ききて'],a:'ききます → きいて みます'},
+ {q:'Your friend gives you some Japanese food. It is your first time, and you have not eaten it yet. What do you say?',jp:'',c:['たべて みます。','たべて います。','たべても いいです。'],a:"たべて みます = I'll try eating it.　（たべて います = I am eating.　たべても いいです = You may eat.）"},
+ {q:'Which one means "I\'ll try watching this anime"?',jp:'',c:['この アニメを みて みます。','この アニメを みます。','この アニメを みて います。'],a:"みて みます = I'll try watching.　（みます = I'll watch.　みて います = I am watching.）"}
+];
+const box=document.getElementById('quiz'),score=document.getElementById('score');
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function start(){
+  box.innerHTML='';score.textContent='';let done=0,first=0;
+  Q.forEach((x,i)=>{
+    const d=document.createElement('div');d.className='q';
+    d.innerHTML=`<p class="n">${i+1} / ${Q.length}</p><p>${x.q}</p>${x.jp?`<p class="jp">${x.jp}</p>`:''}<div class="ch"></div><p class="fb" aria-live="polite"></p>`;
+    let miss=false;const ch=d.querySelector('.ch'),fb=d.querySelector('.fb');
+    shuffle(x.c).forEach(t=>{
+      const b=document.createElement('button');b.type='button';b.textContent=t;
+      b.onclick=()=>{
+        if(t===x.c[0]){b.classList.add('ok');ch.querySelectorAll('button').forEach(e=>e.disabled=true);fb.textContent='○ '+x.a;done++;if(!miss)first++;
+          if(done===Q.length)score.textContent=`Finished! ${first} / ${Q.length} right on the first try.`}
+        else{miss=true;b.classList.add('no');b.disabled=true;fb.textContent='Not quite. Try again.'}
+      };ch.append(b)});
+    box.append(d)});
+}
+document.getElementById('again').onclick=()=>{start();window.scrollTo(0,0)};
+start();
+</script></body></html>
